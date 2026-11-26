@@ -13,7 +13,7 @@ SafeGuard 整合 **YOLO 影像辨識、UWB 人員定位、電子圍欄、軌道�
 | 組長 | 陳霈云（C113118123） |
 | 專題名稱 | SafeGuard 智慧隧道安全系統 |
 | 課堂規劃期間 | 2026/10/01～2026/12/21，共 82 日曆天 |
-| GitHub 儲存庫 | [c113118106-willie/---7-](https://github.com/c113118106-willie/---7-) |
+| GitHub 儲存庫 | [c113118106-willie/System-Analysis-and-Design-Group6](https://github.com/c113118106-willie/System-Analysis-and-Design-Group6) |
 | 繳交方式 | 在教學網「討論區」張貼 GitHub 網址，並註明第 6 組 |
 
 ## 小組成員

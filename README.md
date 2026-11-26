@@ -1,4 +1,4 @@
-# 系統分析與設計｜第 6 組
+# 系統分析與設計-第6組
 
 **專題：SafeGuard 智慧隧道安全系統｜第 6 組｜組長：陳霈云**  
 **專題時程：2026/10/1～2026/12/21（含起訖日共 82 日曆天）**
@@ -41,7 +41,7 @@ README.md
 
 ## 上傳 GitHub 的方式
 
-1. 開啟小組儲存庫 [c113118106-willie/---7-](https://github.com/c113118106-willie/---7-)，在儲存庫根目錄使用 **Add file → Upload files**，或透過 Git 提交。
+1. 開啟小組儲存庫 [c113118106-willie/System-Analysis-and-Design-Group6](https://github.com/c113118106-willie/System-Analysis-and-Design-Group6)，在儲存庫根目錄使用 **Add file → Upload files**，或透過 Git 提交。
 2. 課堂繳交的核心文件為根目錄 `README.md`、`圖表修改說明.md`，以及完整 `作業1/`、`作業2/`、`作業3/`、`作業4/`，都放到儲存庫根目錄。作業 2、3、4 須連同各自的圖表與原始碼一起上傳，維持文件與編輯說明的連結完整。`簡報/` 的 PowerPoint 為說明附件；若不附簡報，請同步移除首頁的簡報連結。
 3. 若更新舊版文件，以這份根目錄 `README.md` 作為新的專案導覽；既有專題程式碼可與作業資料夾並存。
 4. 提交後，逐一開啟四份作業文件，確認圖片與跨作業連結正常；若附上 PowerPoint，也確認可下載，再到教學網討論區張貼小組 GitHub 網址。
@@ -58,6 +58,6 @@ README.md
 組別：第 6 組
 組長：陳霈云
 專題名稱：SafeGuard 智慧隧道安全系統
-小組 GitHub 網址：https://github.com/c113118106-willie/---7-
+小組 GitHub 網址：https://github.com/c113118106-willie/System-Analysis-and-Design-Group6
 作業內容：專案介紹、組員分工、甘特圖、PERT／CPM、需求與使用案例、UML 類別圖、循序圖及活動圖。
 ```
