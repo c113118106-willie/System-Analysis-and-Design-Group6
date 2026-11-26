@@ -1,0 +1,44 @@
+sequenceDiagram
+    autonumber
+    actor Admin as 管理員／職安主管
+    participant UI as SafeGuard定位介面
+    participant Sensor as UWB基站／模擬資料源
+    participant U as UwbMonitorService
+    participant A as AlertService
+    participant DB as 主站SQLite
+    participant LINE as LINE Messaging API
+
+    Admin->>UI: 開啟人員定位與電子圍欄
+    UI->>U: 透過登入代理取得位置及區域狀態
+    loop 每批基站測距資料
+        Sensor->>U: 標籤、基站、sequence及distance_mm
+        U->>U: 驗證欄位並依同一sequence收集四基站
+        alt 格式錯誤或資料不完整
+            U-->>Sensor: 拒絕錯誤資料或回覆waiting
+        else 同批四基站資料有效
+            U->>U: 解算及平滑座標
+            alt 定位解算成功
+                U->>U: 保存本地資料並使用Geofence判斷危險區
+                U->>A: POST /api/iot/uwb 位置與風險
+                A->>DB: 更新綁定人員的位置及裝置狀態
+                opt 進入危險區或有明確風險
+                    A->>DB: 建立或合併中央UWB警報
+                    DB-->>A: alertId及是否新增
+                    opt 新警報且LINE已設定
+                        A->>LINE: 推送人員及危險區警報
+                        LINE-->>A: 派送結果
+                        A->>DB: 保存LINE派送狀態
+                    end
+                end
+                A-->>U: 回覆接收結果
+                U-->>UI: 更新位置、區域及風險
+            else 定位解算失敗
+                U-->>Sensor: 回覆error，不產生新位置
+            end
+        end
+    end
+    Note over U,A: 主站轉送失敗不取消UWB本地計算；中央可能尚無新資料
+    Admin->>UI: 查閱並現場處理危險區事件
+    UI->>A: 管理員查詢／提交結案註記
+    A->>DB: 讀取或更新中央警報
+    A-->>UI: 顯示處理狀態

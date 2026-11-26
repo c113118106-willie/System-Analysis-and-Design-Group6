@@ -1,0 +1,36 @@
+flowchart LR
+    START([開始｜2026/10/01])
+    FINISH([完成｜2026/12/21])
+    A["A｜範圍定義<br/>d = 4 天<br/>ES 0 / EF 4<br/>LS 0 / LF 4<br/>TF 0 天｜關鍵活動"]
+    B["B｜需求分析<br/>d = 8 天<br/>ES 4 / EF 12<br/>LS 4 / LF 12<br/>TF 0 天｜關鍵活動"]
+    C["C｜系統與 UML 設計<br/>d = 7 天<br/>ES 12 / EF 19<br/>LS 12 / LF 19<br/>TF 0 天｜關鍵活動"]
+    D["D｜網站平台開發<br/>d = 14 天<br/>ES 19 / EF 33<br/>LS 25 / LF 39<br/>TF 6 天"]
+    E["E｜YOLO 辨識開發<br/>d = 18 天<br/>ES 19 / EF 37<br/>LS 21 / LF 39<br/>TF 2 天"]
+    F["F｜UWB 定位與電子圍欄開發<br/>d = 20 天<br/>ES 19 / EF 39<br/>LS 19 / LF 39<br/>TF 0 天｜關鍵活動"]
+    G["G｜軌道振動監測開發<br/>d = 15 天<br/>ES 19 / EF 34<br/>LS 24 / LF 39<br/>TF 5 天"]
+    H["H｜跨模組整合<br/>d = 12 天<br/>ES 39 / EF 51<br/>LS 39 / LF 51<br/>TF 0 天｜關鍵活動"]
+    I["I｜系統測試與修正<br/>d = 12 天<br/>ES 51 / EF 63<br/>LS 51 / LF 63<br/>TF 0 天｜關鍵活動"]
+    J["J｜文件修訂與成果整理<br/>d = 10 天<br/>ES 63 / EF 73<br/>LS 63 / LF 73<br/>TF 0 天｜關鍵活動"]
+    K["K｜展示準備與作業繳交<br/>d = 9 天<br/>ES 73 / EF 82<br/>LS 73 / LF 82<br/>TF 0 天｜關鍵活動"]
+    START --> A
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    C --> F
+    C --> G
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+    H --> I
+    I --> J
+    J --> K
+    K --> FINISH
+    classDef critical fill:#fff1f2,stroke:#be123c,stroke-width:3px,color:#881337
+    classDef normal fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#172554
+    classDef endpoint fill:#f0fdf4,stroke:#15803d,color:#14532d
+    class A,B,C,F,H,I,J,K critical
+    class D,E,G normal
+    class START,FINISH endpoint
+    linkStyle 0,1,2,5,9,11,12,13,14 stroke:#be123c,stroke-width:3px

@@ -1,0 +1,34 @@
+flowchart TD
+    start((" ")):::initial --> open("已登入使用者選擇影片或攝影機")
+    open --> mergeConfig{" "}
+    mergeConfig --> config("設定ROI、FPS與位移方向")
+    config --> valid{"影格與參數有效？"}
+    valid -- 否 --> error("顯示錯誤並修正設定")
+    error --> mergeConfig
+    valid -- 是 --> init("初始化分析會話並載入既有基準")
+    init --> mergeFrame{" "}
+    mergeFrame --> frame("取得影格與時間戳，追蹤ROI")
+    frame --> tracked{"追蹤與樣本有效？"}
+    tracked -- 否 --> trackError("顯示模糊／追蹤遺失等提示")
+    trackError --> continue{"仍有影格且繼續分析？"}
+    tracked -- 是 --> enough{"位移與時間戳樣本足夠？"}
+    enough -- 否 --> waiting("顯示資料不足，累積有效樣本")
+    waiting --> continue
+    enough -- 是 --> fft("計算FFT主頻率、振幅與相位")
+    fft --> frequency{"頻率有效且大於0？"}
+    frequency -- 否 --> invalid("顯示invalid_frequency")
+    invalid --> continue
+    frequency -- 是 --> baseline{"有足夠樣本的正常基準？"}
+    baseline -- 否 --> unknown("顯示insufficient_data，不判正常")
+    unknown --> continue
+    baseline -- 是 --> compare{"主頻率在基準範圍內？"}
+    compare -- 是 --> normal("顯示normal及分析圖表")
+    compare -- 否 --> abnormal("顯示abnormal及當頁異常提示")
+    normal --> continue
+    abnormal --> continue
+    continue -- 是 --> mergeFrame
+    continue -- 否 --> stop("停止會話並釋放影像資源")
+    stop --> finish(("●")):::final
+
+    classDef initial fill:#17283f,stroke:#17283f,color:#17283f;
+    classDef final fill:#ffffff,stroke:#17283f,color:#17283f,stroke-width:2px;

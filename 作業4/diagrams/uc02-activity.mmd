@@ -1,0 +1,40 @@
+flowchart TD
+    start((" ")):::initial --> open("管理員開啟人員定位頁")
+    open --> mergeReceive{" "}
+    mergeReceive --> receive("接收UWB基站測距資料")
+    receive --> valid{"欄位與距離有效？"}
+    valid -- 否 --> reject("拒絕錯誤資料並回覆原因")
+    reject --> continue{"繼續監測？"}
+    valid -- 是 --> collect("依標籤及sequence彙整同批測距")
+    collect --> complete{"四基站資料齊全？"}
+    complete -- 否 --> waiting("回覆waiting並等待其餘資料")
+    waiting --> continue
+    complete -- 是 --> solve("解算並平滑三維座標")
+    solve --> positioned{"定位解算成功？"}
+    positioned -- 否 --> solveError("回覆解算錯誤，不產生新位置")
+    solveError --> continue
+    positioned -- 是 --> save("保存UWB本地資料")
+    save --> zone("檢查矩形電子圍欄及風險")
+    zone --> forward("轉送主站並更新定位介面")
+    forward --> accepted{"主站接收成功？"}
+    accepted -- 否 --> error("保留本地結果並記錄轉送失敗")
+    error --> continue
+    accepted -- 是 --> person("更新人員位置及裝置狀態")
+    person --> danger{"進入危險區或有明確風險？"}
+    danger -- 否 --> continue
+    danger -- 是 --> alert("建立或合併中央UWB警報")
+    alert --> notify{"新警報且LINE已設定？"}
+    notify -- 是 --> push("推送LINE並保存派送結果")
+    notify -- 否 --> mergeReview{" "}
+    push --> mergeReview
+    mergeReview --> review("管理員查閱並現場處置")
+    review --> resolved{"已處理完成？"}
+    resolved -- 是 --> close("提交結案註記")
+    resolved -- 否 --> keep("保留未處理警報")
+    close --> continue
+    keep --> continue
+    continue -- 是 --> mergeReceive
+    continue -- 否 --> finish(("●")):::final
+
+    classDef initial fill:#17283f,stroke:#17283f,color:#17283f;
+    classDef final fill:#ffffff,stroke:#17283f,color:#17283f,stroke-width:2px;

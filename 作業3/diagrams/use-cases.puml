@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+skinparam defaultFontName Microsoft JhengHei
+actor "一般使用者" as User
+actor "管理員\n（職安主管）" as Admin
+actor "攝影機／影像來源" as Camera
+actor "UWB 基站與標籤" as UWB
+actor "LINE 服務" as LINE
+Admin --|> User
+rectangle "SafeGuard 智慧隧道安全系統" {
+  usecase "UC-01 YOLO 工安辨識\n與異常警示" as UC01
+  usecase "UC-02 UWB 人員定位\n與電子圍欄警示" as UC02
+  usecase "UC-03 軌道振動監測\n與異常提示" as UC03
+  usecase "派送警報通知" as Notify
+}
+Admin -- UC01
+Admin -- UC02
+User -- UC03
+Camera -- UC01
+UWB -- UC02
+LINE -- Notify
+Notify ..> UC01 : <<extend>>
+Notify ..> UC02 : <<extend>>
+note bottom of Notify
+  延伸條件：LINE 已設定，且事件需通知
+end note
+note bottom of UC03
+  由登入使用者提供影片／相機影像。
+  僅在分析頁提示，不含中央警報與 LINE。
+end note
+@enduml

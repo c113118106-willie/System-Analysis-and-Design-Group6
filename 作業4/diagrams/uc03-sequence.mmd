@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor User as 已登入監控使用者
+    participant UI as Rail分析介面
+    participant Source as 影片／攝影機
+    participant R as RailMonitorService
+    participant S as RailSession
+    participant B as FrequencyBaseline
+
+    User->>UI: 選擇影像來源、ROI、FPS與方向
+    Source-->>UI: 預覽影格
+    UI->>R: initialize(ownerId, frame, roi)
+    R->>R: 驗證登入、影格及ROI參數
+    alt 初始化參數無效
+        R-->>UI: 回覆錯誤並要求修正
+    else 初始化成功
+        R->>S: 建立該使用者的分析會話
+        R->>B: 載入已保存的正常基準CSV
+        B-->>S: 可用基準或無基準
+        R-->>UI: 可開始分析
+        loop 未停止且仍有影格
+            Source-->>UI: 影格與有效時間戳
+            UI->>R: 提交影格
+            R->>S: processFrame(frame, timestamp)
+            S-->>R: 追蹤狀態與有效位移樣本
+            R-->>UI: 更新影像、位移或追蹤提示
+            UI->>R: 請求分析位移訊號
+            R->>S: analyzeSignal()
+            alt 有效樣本不足或訊號無法分析
+                S-->>R: 分析錯誤／資料不足
+                R-->>UI: 顯示提示，等待有效資料
+            else FFT可計算
+                S->>S: 計算主頻率、振幅與相位
+                S->>B: classify(frequencyHz)
+                B-->>S: normal／abnormal／insufficient_data／invalid_frequency
+                S-->>R: VibrationResult
+                R-->>UI: 顯示圖表及基準比較狀態
+            end
+        end
+        User->>UI: 停止監測
+        UI->>R: stop(ownerId)
+        R->>S: 釋放會話與影像資源
+        R-->>UI: 已停止
+    end
+    Note over UI,B: Rail結果在當頁提示；不寫入中央警報或推送LINE

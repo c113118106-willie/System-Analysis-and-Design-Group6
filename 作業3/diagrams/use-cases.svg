@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="900" viewBox="0 0 1220 900" role="img" aria-labelledby="title desc">
+<title id="title">SafeGuard UML 使用案例圖</title>
+<desc id="desc">管理員執行YOLO與UWB監控，一般使用者執行軌道分析。管理員繼承一般使用者權限。設定LINE且事件需通知時，派送警報通知延伸YOLO與UWB使用案例。</desc>
+<defs><marker id="open-arrow" markerWidth="13" markerHeight="13" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#45677d" stroke-width="1.8"/></marker>
+<marker id="generalization" markerWidth="20" markerHeight="20" refX="17" refY="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L17,10 L1,19 Z" fill="white" stroke="#45677d" stroke-width="1.8"/></marker></defs>
+<style>text{font-family:Microsoft JhengHei,Noto Sans TC,sans-serif;fill:#17394f} .title{font-size:23px;font-weight:700} .name{font-size:19px;font-weight:600} .small{font-size:16px} .edge{stroke:#45677d;stroke-width:2;fill:none} .extend{stroke:#45677d;stroke-width:1.8;fill:none;stroke-dasharray:7 5;marker-end:url(#open-arrow)} .actor{fill:none;stroke:#315e79;stroke-width:2.2;stroke-linecap:round}</style>
+<rect width="1220" height="900" fill="white"/>
+<rect x="265" y="65" width="690" height="780" rx="5" fill="#f8fbfd" stroke="#6e91a7" stroke-width="2"/>
+<text class="title" x="610" y="108" text-anchor="middle">SafeGuard 智慧隧道安全系統</text>
+
+<path class="edge" d="M156,230 H420"/>
+<path class="edge" d="M156,245 H210 V415 H420"/>
+<path class="edge" d="M156,600 H420"/>
+<path class="edge" d="M800,230 H1069"/>
+<path class="edge" d="M800,415 H1069"/>
+<path class="edge" d="M770,760 H1069"/>
+<path class="edge" marker-end="url(#generalization)" d="M125,345 V524"/>
+<path class="extend" d="M770,748 H905 V242 H800"/>
+<path class="extend" d="M770,728 H845 V427 H800"/>
+<ellipse cx="610" cy="230" rx="190" ry="55" fill="#e9f2f8" stroke="#507b96" stroke-width="2"/>
+<text class="name" x="610" y="223" text-anchor="middle">UC-01 YOLO 工安辨識</text>
+<text class="name" x="610" y="249" text-anchor="middle">與異常警示</text>
+<ellipse cx="610" cy="415" rx="190" ry="55" fill="#e9f2f8" stroke="#507b96" stroke-width="2"/>
+<text class="name" x="610" y="408" text-anchor="middle">UC-02 UWB 人員定位</text>
+<text class="name" x="610" y="434" text-anchor="middle">與電子圍欄警示</text>
+<ellipse cx="610" cy="600" rx="190" ry="55" fill="#e9f2f8" stroke="#507b96" stroke-width="2"/>
+<text class="name" x="610" y="593" text-anchor="middle">UC-03 軌道振動監測</text>
+<text class="name" x="610" y="619" text-anchor="middle">與異常提示</text>
+<ellipse cx="610" cy="760" rx="160" ry="48" fill="#fff6dc" stroke="#507b96" stroke-width="2"/>
+<text class="name" x="610" y="766" text-anchor="middle">派送警報通知</text>
+<g class="actor"><circle cx="125" cy="187" r="16"/><path d="M125,203 V250 M94,221 H156 M125,250 L100,284 M125,250 L150,284"/></g>
+<text class="name" x="125" y="312" text-anchor="middle">管理員</text>
+<text class="name" x="125" y="338" text-anchor="middle">（職安主管）</text>
+<g class="actor"><circle cx="125" cy="557" r="16"/><path d="M125,573 V620 M94,591 H156 M125,620 L100,654 M125,620 L150,654"/></g>
+<text class="name" x="125" y="682" text-anchor="middle">一般使用者</text>
+<g class="actor"><circle cx="1100" cy="187" r="16"/><path d="M1100,203 V250 M1069,221 H1131 M1100,250 L1075,284 M1100,250 L1125,284"/></g>
+<text class="name" x="1100" y="312" text-anchor="middle">攝影機／影像來源</text>
+<g class="actor"><circle cx="1100" cy="372" r="16"/><path d="M1100,388 V435 M1069,406 H1131 M1100,435 L1075,469 M1100,435 L1125,469"/></g>
+<text class="name" x="1100" y="497" text-anchor="middle">UWB 基站與標籤</text>
+<g class="actor"><circle cx="1100" cy="717" r="16"/><path d="M1100,733 V780 M1069,751 H1131 M1100,780 L1075,814 M1100,780 L1125,814"/></g>
+<text class="name" x="1100" y="842" text-anchor="middle">LINE 服務</text>
+<text class="small" x="171" y="448" text-anchor="middle">一般化</text>
+<rect x="825" y="478" width="112" height="34" rx="4" fill="white"/>
+<rect x="789" y="652" width="112" height="34" rx="4" fill="white"/>
+<text class="small" x="881" y="501" text-anchor="middle">«extend»</text>
+<text class="small" x="845" y="675" text-anchor="middle">«extend»</text>
+<text class="small" x="610" y="825" text-anchor="middle">延伸條件：LINE 已設定，且事件需通知</text>
+<text class="small" x="610" y="877" text-anchor="middle">UC-03 由登入使用者提供影像；本案例僅在分析頁提示，不含中央警報與 LINE。</text>
+</svg>

@@ -1,0 +1,20 @@
+gantt
+    title 第 6 組 SafeGuard｜2026/10/01–12/21 課堂原始規劃（82 日曆天）
+    dateFormat YYYY-MM-DD
+    axisFormat %m/%d
+    tickInterval 1week
+    todayMarker off
+    section 分析與設計
+    A 範圍定義 :crit, a, 2026-10-01, 4d
+    B 需求分析 :crit, b, after a, 8d
+    C 系統與 UML 設計 :crit, c, after b, 7d
+    section 四模組平行開發
+    D 網站平台開發 :d, after c, 14d
+    E YOLO 辨識開發 :e, after c, 18d
+    F UWB 定位與電子圍欄開發 :crit, f, after c, 20d
+    G 軌道振動監測開發 :g, after c, 15d
+    section 整合、驗證與交付
+    H 跨模組整合 :crit, h, after d e f g, 12d
+    I 系統測試與修正 :crit, i, after h, 12d
+    J 文件修訂與成果整理 :crit, j, after i, 10d
+    K 展示準備與作業繳交 :crit, k, after j, 9d

@@ -1,0 +1,241 @@
+{
+  "title": "第 6 組 SafeGuard 智慧隧道安全系統｜課堂原始規劃",
+  "schedule_basis": "課堂原始規劃；非實際完成紀錄",
+  "project_start": "2026-10-01",
+  "project_end": "2026-12-21",
+  "total_duration": 82,
+  "calendar_days": true,
+  "critical_path": [
+    "A",
+    "B",
+    "C",
+    "F",
+    "H",
+    "I",
+    "J",
+    "K"
+  ],
+  "tasks": [
+    {
+      "id": "A",
+      "name": "範圍定義",
+      "duration": 4,
+      "predecessors": [],
+      "owner": "陳霈云（統籌）、全組",
+      "optimistic": 3,
+      "most_likely": 4,
+      "pessimistic": 5,
+      "es": 0,
+      "ef": 4,
+      "lf": 4,
+      "ls": 0,
+      "slack": 0,
+      "start": "2026-10-01",
+      "end": "2026-10-04",
+      "critical": true
+    },
+    {
+      "id": "B",
+      "name": "需求分析",
+      "duration": 8,
+      "predecessors": [
+        "A"
+      ],
+      "owner": "陳霈云、呂皓翔（彙整）、全組",
+      "optimistic": 6,
+      "most_likely": 8,
+      "pessimistic": 10,
+      "es": 4,
+      "ef": 12,
+      "lf": 12,
+      "ls": 4,
+      "slack": 0,
+      "start": "2026-10-05",
+      "end": "2026-10-12",
+      "critical": true
+    },
+    {
+      "id": "C",
+      "name": "系統與 UML 設計",
+      "duration": 7,
+      "predecessors": [
+        "B"
+      ],
+      "owner": "呂皓翔（整合設計）、全組",
+      "optimistic": 5,
+      "most_likely": 7,
+      "pessimistic": 9,
+      "es": 12,
+      "ef": 19,
+      "lf": 19,
+      "ls": 12,
+      "slack": 0,
+      "start": "2026-10-13",
+      "end": "2026-10-19",
+      "critical": true
+    },
+    {
+      "id": "D",
+      "name": "網站平台開發",
+      "duration": 14,
+      "predecessors": [
+        "C"
+      ],
+      "owner": "呂皓翔",
+      "optimistic": 10,
+      "most_likely": 14,
+      "pessimistic": 18,
+      "es": 19,
+      "ef": 33,
+      "lf": 39,
+      "ls": 25,
+      "slack": 6,
+      "start": "2026-10-20",
+      "end": "2026-11-02",
+      "critical": false
+    },
+    {
+      "id": "E",
+      "name": "YOLO 辨識開發",
+      "duration": 18,
+      "predecessors": [
+        "C"
+      ],
+      "owner": "莊振瑋",
+      "optimistic": 12,
+      "most_likely": 18,
+      "pessimistic": 24,
+      "es": 19,
+      "ef": 37,
+      "lf": 39,
+      "ls": 21,
+      "slack": 2,
+      "start": "2026-10-20",
+      "end": "2026-11-06",
+      "critical": false
+    },
+    {
+      "id": "F",
+      "name": "UWB 定位與電子圍欄開發",
+      "duration": 20,
+      "predecessors": [
+        "C"
+      ],
+      "owner": "張惠雯、陳霈云",
+      "optimistic": 14,
+      "most_likely": 20,
+      "pessimistic": 26,
+      "es": 19,
+      "ef": 39,
+      "lf": 39,
+      "ls": 19,
+      "slack": 0,
+      "start": "2026-10-20",
+      "end": "2026-11-08",
+      "critical": true
+    },
+    {
+      "id": "G",
+      "name": "軌道振動監測開發",
+      "duration": 15,
+      "predecessors": [
+        "C"
+      ],
+      "owner": "莊沂澄",
+      "optimistic": 9,
+      "most_likely": 15,
+      "pessimistic": 21,
+      "es": 19,
+      "ef": 34,
+      "lf": 39,
+      "ls": 24,
+      "slack": 5,
+      "start": "2026-10-20",
+      "end": "2026-11-03",
+      "critical": false
+    },
+    {
+      "id": "H",
+      "name": "跨模組整合",
+      "duration": 12,
+      "predecessors": [
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "owner": "呂皓翔、陳霈云（主責）、全組",
+      "optimistic": 8,
+      "most_likely": 12,
+      "pessimistic": 16,
+      "es": 39,
+      "ef": 51,
+      "lf": 51,
+      "ls": 39,
+      "slack": 0,
+      "start": "2026-11-09",
+      "end": "2026-11-20",
+      "critical": true
+    },
+    {
+      "id": "I",
+      "name": "系統測試與修正",
+      "duration": 12,
+      "predecessors": [
+        "H"
+      ],
+      "owner": "全組（各模組負責人）",
+      "optimistic": 8,
+      "most_likely": 12,
+      "pessimistic": 16,
+      "es": 51,
+      "ef": 63,
+      "lf": 63,
+      "ls": 51,
+      "slack": 0,
+      "start": "2026-11-21",
+      "end": "2026-12-02",
+      "critical": true
+    },
+    {
+      "id": "J",
+      "name": "文件修訂與成果整理",
+      "duration": 10,
+      "predecessors": [
+        "I"
+      ],
+      "owner": "陳霈云、呂皓翔（彙整）、全組",
+      "optimistic": 8,
+      "most_likely": 10,
+      "pessimistic": 12,
+      "es": 63,
+      "ef": 73,
+      "lf": 73,
+      "ls": 63,
+      "slack": 0,
+      "start": "2026-12-03",
+      "end": "2026-12-12",
+      "critical": true
+    },
+    {
+      "id": "K",
+      "name": "展示準備與作業繳交",
+      "duration": 9,
+      "predecessors": [
+        "J"
+      ],
+      "owner": "陳霈云（統籌）、全組",
+      "optimistic": 7,
+      "most_likely": 9,
+      "pessimistic": 11,
+      "es": 73,
+      "ef": 82,
+      "lf": 82,
+      "ls": 73,
+      "slack": 0,
+      "start": "2026-12-13",
+      "end": "2026-12-21",
+      "critical": true
+    }
+  ]
+}

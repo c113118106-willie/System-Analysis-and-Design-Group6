@@ -1,0 +1,112 @@
+classDiagram
+    direction TB
+    class Account {
+        +int accountId
+        +string role
+        +bool active
+        +canManageAlerts() bool
+    }
+    class Worker {
+        +string workerId
+        +string name
+        +bindTag(tagId)
+    }
+    class Camera {
+        +string cameraId
+        +string location
+        +string status
+        +readFrame()
+    }
+    class UwbTag {
+        +string tagId
+        +int battery
+        +string status
+        +updatePosition(sample)
+    }
+    class Geofence {
+        +string zoneId
+        +string risk
+        +Rectangle bounds
+        +contains(x, y) bool
+    }
+    class PositionSample {
+        +Vector3 positionMm
+        +datetime receivedAt
+        +string zoneStatus
+        +isValid() bool
+    }
+    class SafetyAlert {
+        +int alertId
+        +string sourceSystem
+        +string alertType
+        +string status
+        +int occurrences
+        +mergeOccurrence()
+        +resolve(note)
+    }
+    class NotificationDelivery {
+        +int alertId
+        +string status
+        +int attempts
+        +recordResult(status)
+    }
+    class YoloMonitorService {
+        +analyzeFrame(frame)
+        +forwardAbnormalEvent(event)
+    }
+    class UwbMonitorService {
+        +calculatePosition(ranges)
+        +evaluateGeofence(sample)
+        +forwardPosition(sample)
+    }
+    class AlertService {
+        +recordOrMerge(event)
+        +notifyIfConfigured(alert)
+        +resolve(alertId, note)
+    }
+    class RailMonitorService {
+        +initialize(ownerId, roi)
+        +analyze(ownerId)
+        +stop(ownerId)
+    }
+    class RailSession {
+        +int ownerId
+        +ROI roi
+        +string status
+        +int sampleCount
+        +processFrame(frame, time)
+        +analyzeSignal() VibrationResult
+    }
+    class FrequencyBaseline {
+        +string label
+        +int sampleCount
+        +float meanHz
+        +float stdHz
+        +load(path)
+        +classify(frequencyHz) string
+    }
+    class VibrationResult {
+        +float frequencyHz
+        +float amplitudePx
+        +string baselineStatus
+        +isAbnormal() bool
+    }
+
+    Worker "0..1" -- "0..1" UwbTag : 使用
+    UwbTag "1" -- "0..*" PositionSample : 產生
+    Camera "0..1" -- "0..*" SafetyAlert : 影像來源
+    UwbTag "0..1" -- "0..*" SafetyAlert : 定位來源
+    SafetyAlert "1" *-- "0..1" NotificationDelivery : LINE派送狀態
+    YoloMonitorService --> Camera : 分析影像
+    YoloMonitorService ..> AlertService : 轉送異常
+    UwbMonitorService --> UwbTag : 計算位置
+    UwbMonitorService --> Geofence : 檢查範圍
+    UwbMonitorService ..> PositionSample : 產生
+    UwbMonitorService ..> AlertService : 轉送位置與風險
+    AlertService ..> SafetyAlert : 建立或合併
+    AlertService ..> NotificationDelivery : 記錄派送結果
+    Account "1" -- "0..1" RailSession : 擁有目前會話
+    RailMonitorService --> RailSession : 管理
+    RailSession "1" *-- "0..*" VibrationResult : 產生分析結果
+    RailSession "0..*" --> "0..1" FrequencyBaseline : 使用normal基準
+    Account ..> AlertService : 管理員查閱與結案

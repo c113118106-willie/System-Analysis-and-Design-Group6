@@ -1,0 +1,33 @@
+flowchart TD
+    start((" ")):::initial --> mergeOpen{" "}
+    mergeOpen --> open("管理員開啟YOLO監控")
+    open --> ready{"影像與辨識服務可用？"}
+    ready -- 否 --> sourceError("顯示來源或服務錯誤")
+    sourceError --> retry{"重試？"}
+    retry -- 是 --> mergeOpen
+    retry -- 否 --> finish(("●")):::final
+    ready -- 是 --> mergeDetect{" "}
+    mergeDetect --> detect("取得影格並辨識PPE／姿態")
+    detect --> display("更新影像與辨識結果")
+    display --> abnormal{"符合異常規則？"}
+    abnormal -- 否 --> continue{"繼續監控？"}
+    abnormal -- 是 --> forward("背景轉送主站Camera API")
+    forward --> accepted{"主站接收與檢核成功？"}
+    accepted -- 否 --> deliveryError("記錄轉送失敗狀態")
+    deliveryError --> continue
+    accepted -- 是 --> persist("SQLite建立或合併重複警報")
+    persist --> notify{"新警報且LINE已設定？"}
+    notify -- 是 --> push("推送LINE並保存成功／失敗狀態")
+    notify -- 否 --> mergeReview{" "}
+    push --> mergeReview
+    mergeReview --> review("管理員查閱已保存的警報")
+    review --> resolve{"已完成現場確認與處理？"}
+    resolve -- 是 --> close("提交結案註記並標記已處理")
+    resolve -- 否 --> keep("保留未處理狀態")
+    close --> continue
+    keep --> continue
+    continue -- 是 --> mergeDetect
+    continue -- 否 --> finish
+
+    classDef initial fill:#17283f,stroke:#17283f,color:#17283f;
+    classDef final fill:#ffffff,stroke:#17283f,color:#17283f,stroke-width:2px;

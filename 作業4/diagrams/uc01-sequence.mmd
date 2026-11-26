@@ -1,0 +1,43 @@
+sequenceDiagram
+    autonumber
+    actor Admin as 管理員／職安主管
+    participant UI as SafeGuard監控介面
+    participant Y as YoloMonitorService
+    participant A as AlertService
+    participant DB as 主站SQLite
+    participant LINE as LINE Messaging API
+
+    Admin->>UI: 開啟YOLO監控
+    UI->>Y: 透過登入代理取得影像與狀態
+    loop 監控期間逐批影格
+        Y->>Y: 辨識PPE、姿態與人員追蹤
+        Y-->>UI: 更新影像及辨識結果
+        alt 偵測到符合規則的異常
+            Y->>A: 背景轉送 POST /api/iot/camera
+            A->>A: 檢查資料及已設定的API Key
+            alt 請求有效
+                A->>DB: 建立警報或合併冷卻期內重複事件
+                DB-->>A: alertId及是否新增
+                opt 新警報且LINE已設定
+                    A->>LINE: 推送危險警報
+                    LINE-->>A: 成功或失敗
+                    A->>DB: 保存派送狀態與失敗原因
+                end
+                A-->>Y: 回覆已接收
+            else 資料或驗證不符
+                A-->>Y: 拒絕請求並回傳錯誤
+            end
+        else 未發現異常
+            Note over Y,UI: 保持監控，不建立危險警報
+        end
+    end
+    Note over Y,A: 轉送失敗會記錄狀態；不代表中央警報已保存
+    Admin->>UI: 查閱中央警報
+    UI->>A: 管理員權限查詢警報
+    A->>DB: 查詢事件及LINE派送狀態
+    DB-->>A: 警報清單
+    A-->>UI: 顯示來源、風險及處理狀態
+    Admin->>UI: 現場確認後提交結案註記
+    UI->>A: resolve(alertId, note)
+    A->>DB: 更新狀態為resolved與處理人
+    A-->>UI: 顯示處理結果
