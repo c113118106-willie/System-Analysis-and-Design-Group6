@@ -64,9 +64,9 @@ NFR-02 的計時起點刻意設在「主站接收有效事件」，不包含影�
 
 ## 五、使用案例圖
 
-![SafeGuard UML 使用案例圖](diagrams/use-cases.svg)
+![SafeGuard UML 使用案例圖](diagrams/use-cases.png)
 
-[開啟圖檔](diagrams/use-cases.svg) · [PNG 圖檔](diagrams/use-cases.png) · [可編輯的 PlantUML 原始碼](diagrams/use-cases.puml)
+[放大向量圖](diagrams/use-cases.svg) · [可編輯的 PlantUML 原始碼](diagrams/use-cases.puml)
 
 本圖的系統邊界包含 SafeGuard 主站及其整合的 YOLO、UWB、Rail 模組；影像來源、UWB 設備與 LINE 服務位於邊界外。管理員可執行一般監控操作，中央警報管理則限管理員。LINE 僅參與 YOLO/UWB 的條件式通知，未接入 Rail 流程。
 
